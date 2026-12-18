@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Encomendas · RotaFácil</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script type="module" src="/app.js"></script>
+</head>
+
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 10 18 3l14 7v16l-14 7-14-7zM4 10l14 7 14-7M18 17v16M11 6.5l14 7v6" />
+        </svg>RotaFácil
+      </div>
+      <div class="location">Operação urbana</div>
+      <span id="today"></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar heading">
+      <div>
+        <p class="eyebrow">Painel de operações</p>
+        <h1>Encomendas</h1>
+      </div>
+      <button class="primary" id="new"><span aria-hidden="true">＋</span> Nova encomenda</button>
+    </div>
+    <div id="stats" aria-label="Filtrar por status" role="group"></div>
+    <section class="panel" aria-label="Lista de encomendas">
+      <div class="tools">
+        <label class="search"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none"
+            stroke-width="2" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg><input type="search" id="query" aria-label="Buscar por código ou cliente"
+            placeholder="Buscar por código ou cliente" /></label>
+        <select id="mode" aria-label="Filtrar por modalidade">
+          <option value="">Todas as modalidades</option>
+        </select>
+        <button id="reload" title="Atualizar lista" aria-label="Atualizar lista">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M20 10a8 8 0 1 0 0 5M20 3v7h-7" />
+          </svg>
+        </button>
+      </div>
+      <p id="warning" role="alert"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Cliente</th>
+            <th>Modalidade</th>
+            <th>Frete</th>
+            <th>Previsão</th>
+            <th>Status</th>
+            <th aria-label="Detalhes"></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" hidden>
+        <h2>Nenhuma encomenda encontrada</h2>
+        <p id="hint"></p>
+        <button id="clear">Limpar filtros</button>
+      </div>
+      <footer><span id="count" role="status">Carregando…</span><span>Horário de Brasília</span></footer>
+    </section>
+  </main>
+  <dialog id="create" aria-labelledby="create-title">
+    <form id="form">
+      <div class="bar">
+        <h2 id="create-title">Nova encomenda</h2>
+        <button type="button" class="close" aria-label="Fechar">×</button>
+      </div>
+      <div class="grid">
+        <label>Cliente<select name="customerId" required>
+            <option value="">Selecione o cliente</option>
+          </select></label>
+        <label>Modalidade<select name="deliveryMode" required></select></label>
+        <label>Peso (kg)<input name="weightKg" type="number" min="0.001" max="9999999.999" step="0.001" required
+            placeholder="0,000" /></label>
+        <label>Valor declarado (R$)<input name="declaredValue" type="number" min="0" max="9999999999.99" step="0.01"
+            required placeholder="0,00" /></label>
+      </div>
+      <div id="addresses"></div>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="close">Voltar</button><button class="primary" type="submit">Cadastrar
+          encomenda</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="details" aria-labelledby="code">
+    <div class="bar">
+      <h2 id="code">Detalhes</h2>
+      <button class="close" aria-label="Fechar">×</button>
+    </div>
+    <div id="info"></div>
+    <p class="error" role="alert"></p>
+    <div class="actions" id="actions"></div>
+  </dialog>
+</body>
+
+</html>
